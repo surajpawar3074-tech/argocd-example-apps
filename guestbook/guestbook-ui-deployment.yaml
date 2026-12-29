@@ -21,6 +21,6 @@ spec:
           command: ['sh', '-c', 'until nc -z backend 5000; do echo waiting; sleep 3; done']
       containers:
         - name: guestbook-ui
-          image: surajpawar339/campuspulse-frontend
+          image: surajpawar339/campuspulse-frontend:v1
           ports:
             - containerPort: 80
