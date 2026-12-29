@@ -14,7 +14,7 @@ spec:
         app: guestbook-ui
     spec:
       containers:
-        - image: docker/welcome-to-docker
+        - image: surajpawar339/devops-project
           name: guestbook-ui
           ports:
             - containerPort: 80
