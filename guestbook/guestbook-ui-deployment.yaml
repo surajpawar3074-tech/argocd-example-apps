@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: guestbook-ui
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   replicas: 4
   revisionHistoryLimit: 3
@@ -13,8 +15,12 @@ spec:
       labels:
         app: guestbook-ui
     spec:
+      initContainers:
+        - name: wait-for-backend
+          image: busybox:1.36
+          command: ['sh', '-c', 'until nc -z backend 5000; do echo waiting; sleep 3; done']
       containers:
-        - image: surajpawar339/devops-project
-          name: guestbook-ui
+        - name: guestbook-ui
+          image: surajpawar339/campuspulse-frontend
           ports:
             - containerPort: 80
